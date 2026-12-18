@@ -56,9 +56,9 @@ function cheapestRemainingBase(state, player) {
 function purseReserve(team, state, player) {
   const minSquad = Number(state.settings?.minSquad || 18);
   const maxSquad = Number(state.settings?.maxSquad || 25);
-  const slotsToMinimum = Math.max(0, minSquad - (team.players || []).length - 1);
-  const slotsAvailable = Math.max(0, maxSquad - (team.players || []).length - 1);
-  if (slotsAvailable <= 0) return Infinity;
+  const rosterSize = (team.players || []).length;
+  if (rosterSize >= maxSquad) return Infinity;
+  const slotsToMinimum = Math.max(0, minSquad - rosterSize - 1);
   return roundMoney(slotsToMinimum * cheapestRemainingBase(state, player));
 }
 

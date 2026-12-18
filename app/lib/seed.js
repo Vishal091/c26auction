@@ -29,5 +29,5 @@ export const seedState=()=>{
  {id:"resume-1",player:"Jasprit Bumrah",team:"Vats XI",amount:13,kind:"BID",note:"Previous chat auction state",time:now},
  {id:"resume-2",player:"Jasprit Bumrah",team:"Mumbai Mavericks",amount:13.5,kind:"AI BID",time:now},
  {id:"resume-3",player:"Jasprit Bumrah",team:"Hyderabad Titans",amount:14,kind:"AI BID",time:now}
- ],sold:[],unsold:[],nextLot:2,status:"live",updatedAt:now};
+ ],sold:[],unsold:[],nextLot:1,status:"live",updatedAt:now};
 };

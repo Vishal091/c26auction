@@ -1,21 +1,42 @@
 # Cricket 26 Mega Auction
 
-Single-player T20 mega auction: you vs seven strategic AI franchises. Built for Vercel with persistent auction state and bid ledger.
+A single-player T20 mega-auction simulator: **Vats XI vs seven strategic AI franchises**.
+
+## Current features
+- Eight franchises, each starting with ₹150 Cr.
+- No overseas-player limit.
+- Marquee-first auction order and nationality-filtered player pool.
+- Seven AI bidding profiles with different aggression, budget discipline and role preferences.
+- Bid increments: ₹20 lakh below ₹10 Cr; ₹50 lakh from ₹10 Cr onward.
+- Hammer/unsold workflow, squad lists, remaining purse and bid ledger.
+- Add players manually or import a CSV player register.
+- Auction resumes from the prior chat state: Bumrah is live at ₹14 Cr with Hyderabad Titans leading; Vats XI's last bid was ₹13 Cr.
 
 ## Stack
-Next.js App Router, React, Vercel Blob persistence.
+- Next.js App Router + React
+- Neon PostgreSQL via `@neondatabase/serverless`
+- Vercel deployment target
+
+## Database setup
+1. Create a Neon PostgreSQL database.
+2. Copy its pooled connection string.
+3. Set `DATABASE_URL` in local `.env.local` and later in Vercel Project Settings → Environment Variables.
+4. The API creates the required tables on first request. The SQL reference schema is in `db/schema.sql`.
 
 ## Local development
-1. `npm install`
-2. Connect a Vercel Blob store and set `BLOB_READ_WRITE_TOKEN` in `.env.local`.
-3. `npm run dev`
+```bash
+npm install
+cp .env.example .env.local
+# Set DATABASE_URL in .env.local
+npm run dev
+```
 
-## Auction rules
-- Eight franchises, ₹150 Cr purse each
-- No overseas-player limit
-- Marquee-first auction order
-- Nationality-based player pools
-- Seven AI bidders with distinct budget and squad-building strategies
-- Durable bid history and squad/purse state
+## Player pool
+The bundled register is a broad starter pool of international stars and domestic/franchise players across major cricket nations. It is not a complete or verified list of every player installed in Cricket 26. Use CSV import to load or expand the exact roster you want. CSV columns:
 
-The initial player roster is a starter pool and can be extended through the in-app player manager / CSV import.
+```csv
+name,country,role,tier,base,quality
+Example Player,India,Batter,Domestic,0.2,75
+```
+
+Quality values and base prices are editable game-balancing estimates, not official Cricket 26 ratings.

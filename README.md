@@ -32,7 +32,7 @@ npm run dev
 ```
 
 ## Player pool
-The bundled register starts with 160 seeded player entries spanning India, Australia, England, Pakistan, South Africa, New Zealand, West Indies, Sri Lanka, Bangladesh, Afghanistan, Ireland, Zimbabwe, Netherlands, Scotland and associate nations. It is a curated starter pool, not a complete or verified list of every player installed in Cricket 26. It is not a complete or verified list of every player installed in Cricket 26. Use CSV import to load or expand the exact roster you want. CSV columns:
+The bundled register starts with 160 seeded player entries spanning India, Australia, England, Pakistan, South Africa, New Zealand, West Indies, Sri Lanka, Bangladesh, Afghanistan, Ireland, Zimbabwe, Netherlands, Scotland and associate nations. It is a curated starter pool, not a complete or verified list of every player installed in Cricket 26. Use CSV import to load or expand the exact roster you want. CSV columns:
 
 ```csv
 name,country,role,tier,base,quality
